@@ -1,0 +1,28 @@
+services:
+  web:
+    image: nginx:alpine
+    restart: always
+    expose:
+      - "80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.entrysolutions-web.rule=Host(`entrysolutions.ph`) || Host(`www.entrysolutions.ph`)
+      - traefik.http.routers.entrysolutions-web.entrypoints=web
+      - traefik.http.services.entrysolutions-web.loadbalancer.server.port=80
+      - traefik.http.routers.entrysolutions-web.service=entrysolutions-web
+      - traefik.http.routers.entrysolutions-web.middlewares=redirect-to-https@file
+      - traefik.http.routers.entrysolutions-web-secure.rule=Host(`entrysolutions.ph`) || Host(`www.entrysolutions.ph`)
+      - traefik.http.routers.entrysolutions-web-secure.entrypoints=websecure
+      - traefik.http.services.entrysolutions-web-secure.loadbalancer.server.port=80
+      - traefik.http.routers.entrysolutions-web-secure.service=entrysolutions-web-secure
+    networks:
+      - dokploy-network
+      - default
+
+networks:
+  dokploy-network:
+    external: true

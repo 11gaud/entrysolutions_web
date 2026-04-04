@@ -52,18 +52,16 @@
       text-decoration: none;
     }
 
-    .nav-logo .logo-mark {
-      width: 34px;
-      height: 34px;
-      background: var(--green);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--white);
-      letter-spacing: -1px;
+    .logo-img {
+      height: 42px;
+      width: auto;
+      animation: logo-spin 5s ease-in-out infinite;
+    }
+
+    @keyframes logo-spin {
+      0%   { transform: rotate(0deg); }
+      18%  { transform: rotate(-360deg); }
+      100% { transform: rotate(-360deg); }
     }
 
     .nav-logo .logo-text {
@@ -464,6 +462,179 @@
       color: rgba(255,255,255,0.35);
     }
 
+    /* ─── ANIMATIONS ─────────────────────────────── */
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(118,185,0,0.6); opacity: 1; }
+      50% { box-shadow: 0 0 0 6px rgba(118,185,0,0); opacity: 0.7; }
+    }
+
+    @keyframes hero-float-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, 40px) scale(1.08); }
+    }
+
+    @keyframes hero-float-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -30px) scale(1.06); }
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* ─── HERO BADGE PULSE ────────────────────────── */
+    .hero-badge::before {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    /* ─── HERO GRADIENT FLOAT ─────────────────────── */
+    .hero::before {
+      animation: hero-float-1 10s ease-in-out infinite;
+    }
+
+    .hero::after {
+      animation: hero-float-2 14s ease-in-out infinite;
+    }
+
+    /* ─── NAV LOGO HOVER ──────────────────────────── */
+    .logo-img {
+      transition: transform 0.2s;
+    }
+
+    .nav-logo:hover .logo-img {
+      animation-play-state: paused;
+      filter: drop-shadow(0 0 8px rgba(118,185,0,0.7));
+    }
+
+    /* ─── NAV LINKS UNDERLINE ANIMATION ──────────── */
+    .nav-links a:not(.nav-cta) {
+      position: relative;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 100%; height: 2px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:not(.nav-cta):hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ─── SERVICE CARDS ENHANCED ─────────────────── */
+    .service-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 0;
+      background: var(--green);
+      transition: height 0.25s ease;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .service-card:hover::before {
+      height: 3px;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 16px 48px rgba(118,185,0,0.12);
+    }
+
+    .service-icon {
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1);
+      background: rgba(118,185,0,0.18);
+    }
+
+    /* ─── PRIMARY BUTTON SHIMMER ──────────────────── */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.22), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::after {
+      animation: shimmer 0.55s ease forwards;
+    }
+
+    /* ─── WHY CHECK HOVER ─────────────────────────── */
+    .why-check {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .why-item:hover .why-check {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(118,185,0,0.15);
+    }
+
+    /* ─── SCROLL FADE-UP ──────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── WHY ITEMS STAGGER ───────────────────────── */
+    .why-item {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .why-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .why-item:nth-child(1) { transition-delay: 0ms; }
+    .why-item:nth-child(2) { transition-delay: 120ms; }
+    .why-item:nth-child(3) { transition-delay: 240ms; }
+
+    /* ─── STAT BLOCKS FADE ────────────────────────── */
+    .stat-block {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .stat-block:nth-child(1) { transition-delay: 0ms; }
+    .stat-block:nth-child(2) { transition-delay: 150ms; }
+    .stat-block:nth-child(3) { transition-delay: 300ms; }
+
+    .stat-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* ─── RESPONSIVE ──────────────────────────────── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
@@ -475,14 +646,93 @@
 
       .why-visual { order: -1; }
     }
+
+    /* ─── SOCIAL ICONS ───────────────────────────── */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(118,185,0,0.08);
+    }
+
+    .social-links svg {
+      width: 18px; height: 18px;
+      fill: currentColor;
+    }
+
+    /* ─── CUSTOM CURSOR ───────────────────────────── */
+    body { cursor: none; }
+    a, button { cursor: none; }
+
+    #cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s, opacity 0.2s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(118,185,0,0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s, opacity 0.3s;
+    }
+
+    body.cursor-hover #cursor-dot {
+      width: 12px; height: 12px;
+      background: var(--green);
+    }
+
+    body.cursor-hover #cursor-ring {
+      width: 52px; height: 52px;
+      border-color: rgba(118,185,0,0.9);
+    }
+
+    body.cursor-click #cursor-dot {
+      width: 6px; height: 6px;
+    }
+
+    body.cursor-click #cursor-ring {
+      width: 24px; height: 24px;
+      border-color: var(--green);
+    }
   </style>
 </head>
 <body>
 
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-logo">
-      <div class="logo-mark">ES</div>
+      <img src="img/1e675f69-f3fd-41d5-9b4d-c901c8426a9a_removalai_preview.png" alt="Entry Solutions Logo" class="logo-img" />
       <span class="logo-text"><span>Entry</span> Solutions</span>
     </a>
     <ul class="nav-links">
@@ -512,27 +762,27 @@
 
   <!-- SERVICES -->
   <section id="services">
-    <div class="services-header">
+    <div class="services-header fade-up">
       <p class="section-label">What We Do</p>
       <h2 class="section-title">Solutions built around your data</h2>
       <p class="section-sub">We focus on the three pillars that drive operational excellence — clean data, streamlined workflows, and dependable reports.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card">
+      <div class="service-card fade-up">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
         </div>
         <h3>Data Accuracy</h3>
         <p>We identify and correct data inconsistencies at the source, giving your business a single source of truth — so decisions are made on facts, not guesswork.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card fade-up" style="transition-delay: 100ms">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <h3>Workflow Automation</h3>
         <p>We map your existing processes and replace manual, repetitive steps with fast, reliable automations — freeing your team to focus on higher-value work.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card fade-up" style="transition-delay: 200ms">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         </div>
@@ -597,19 +847,131 @@
 
   <!-- CTA -->
   <section id="contact">
-    <p class="section-label" style="color: rgba(118,185,0,0.85);">Let's Work Together</p>
-    <h2 class="section-title">Ready to clean up your processes?</h2>
-    <p class="section-sub">Tell us what's slowing your business down. We'll help you figure out the fastest path to accurate, automated, and reliable operations.</p>
-    <div class="contact-actions">
+    <p class="section-label fade-up" style="color: rgba(118,185,0,0.85);">Let's Work Together</p>
+    <h2 class="section-title fade-up" style="transition-delay: 80ms; color: var(--white);">Ready to clean up your processes?</h2>
+    <p class="section-sub fade-up" style="transition-delay: 160ms;">Tell us what's slowing your business down. We'll help you figure out the fastest path to accurate, automated, and reliable operations.</p>
+    <div class="contact-actions fade-up" style="transition-delay: 240ms;">
       <a href="mailto:hello@entrysolutions.ph" class="btn-primary">hello@entrysolutions.ph</a>
       <a href="#services" class="btn-outline">Explore our services</a>
     </div>
   </section>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+  <script>
+    VANTA.BIRDS({
+      el: "#home",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      backgroundColor: 0x1e1e1e,
+      color1: 0x76b900,
+      color2: 0x3d6200,
+      colorMode: "lerp",
+      birdSize: 1.2,
+      wingSpan: 28,
+      speedLimit: 4,
+      separation: 60,
+      alignment: 50,
+      cohesion: 50,
+      quantity: 3
+    });
+
+    // Reveal elements as they scroll into view
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up, .why-item, .stat-block').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Stats count-up on scroll
+    const statNums = document.querySelectorAll('.stat-num');
+    const countTargets = [
+      { target: 100, suffix: '%' },
+      { target: 3,   suffix: '×' },
+      { target: null }             // "Zero" — text, no count
+    ];
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const idx = [...statNums].indexOf(entry.target);
+        const cfg = countTargets[idx];
+        if (!cfg || cfg.target === null) return;
+        countObserver.unobserve(entry.target);
+
+        let val = 0;
+        const step = 16;
+        const inc = cfg.target / (1000 / step);
+        const timer = setInterval(() => {
+          val += inc;
+          if (val >= cfg.target) { val = cfg.target; clearInterval(timer); }
+          entry.target.textContent = Math.round(val) + cfg.suffix;
+        }, step);
+      });
+    }, { threshold: 0.5 });
+
+    statNums.forEach(el => countObserver.observe(el));
+
+    // Custom cursor
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0;
+    let ringX  = 0, ringY  = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top  = mouseY + 'px';
+    });
+
+    // Ring follows with smooth lag
+    (function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top  = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    // Hover state on interactive elements
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // Click burst
+    document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+    document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+  </script>
+
   <!-- FOOTER -->
   <footer>
-    <span class="logo-text"><span>Entry</span> Solutions</span>
+    <a href="#" class="nav-logo" style="text-decoration:none">
+      <img src="img/1e675f69-f3fd-41d5-9b4d-c901c8426a9a_removalai_preview.png" alt="Entry Solutions Logo" class="logo-img" />
+      <span class="logo-text"><span>Entry</span> Solutions</span>
+    </a>
     <p>&copy; 2026 Entry Solutions. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/share/1MDNqFyihS/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/entrysoftware" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.609.073-3.033.44-4.153 1.561C1.779 2.754 1.412 4.178 1.34 5.787 1.282 7.067 1.268 7.475 1.268 12c0 4.525.014 4.933.072 6.213.073 1.609.44 3.033 1.561 4.153 1.12 1.12 2.544 1.488 4.153 1.561 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.609-.073 3.033-.44 4.153-1.561 1.12-1.12 1.488-2.544 1.561-4.153.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.073-1.609-.44-3.033-1.561-4.153-1.12-1.12-2.544-1.488-4.153-1.561C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+    </div>
   </footer>
 
 </body>

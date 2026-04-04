@@ -635,16 +635,129 @@
       transform: translateY(0);
     }
 
+    /* ─── HAMBURGER ──────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE NAV DRAWER ───────────────────────── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(30,30,30,0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(118,185,0,0.15);
+      padding: 20px 5%;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 99;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--green); }
+
+    .mobile-nav .nav-cta {
+      margin-top: 8px;
+      background: var(--green);
+      color: var(--white) !important;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600 !important;
+      border-bottom: none !important;
+    }
+
     /* ─── RESPONSIVE ──────────────────────────────── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
 
       .why-layout {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: 40px;
       }
 
       .why-visual { order: -1; }
+
+      section { padding: 72px 5%; }
+
+      .hero {
+        padding: 100px 5% 64px;
+        text-align: center;
+      }
+
+      .hero-content { max-width: 100%; }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-badge { margin-left: auto; margin-right: auto; }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-num { font-size: 2rem; }
+
+      .why-visual { padding: 36px 28px; }
+
+      #contact { padding: 72px 5%; }
+
+      .contact-actions { flex-direction: column; align-items: center; }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .section-sub { max-width: 100%; }
+    }
+
+    /* Hide cursor on touch devices */
+    @media (hover: none) and (pointer: coarse) {
+      body, a, button { cursor: auto !important; }
+      #cursor-dot, #cursor-ring { display: none !important; }
     }
 
     /* ─── SOCIAL ICONS ───────────────────────────── */
@@ -740,7 +853,16 @@
       <li><a href="#why">Why Us</a></li>
       <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
     </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero" id="home">
@@ -924,18 +1046,38 @@
 
     statNums.forEach(el => countObserver.observe(el));
 
-    // Custom cursor
+    // Custom cursor (desktop only)
     const dot  = document.getElementById('cursor-dot');
     const ring = document.getElementById('cursor-ring');
     let mouseX = 0, mouseY = 0;
     let ringX  = 0, ringY  = 0;
+    let cursorVisible = false;
 
     document.addEventListener('mousemove', e => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       dot.style.left = mouseX + 'px';
       dot.style.top  = mouseY + 'px';
+      if (!cursorVisible) {
+        dot.style.opacity  = '1';
+        ring.style.opacity = '1';
+        cursorVisible = true;
+      }
     });
+
+    // Hide cursor while scrolling, restore on next mouse move
+    let scrollTimer;
+    window.addEventListener('scroll', () => {
+      dot.style.opacity  = '0';
+      ring.style.opacity = '0';
+      cursorVisible = false;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        dot.style.opacity  = '1';
+        ring.style.opacity = '1';
+        cursorVisible = true;
+      }, 300);
+    }, { passive: true });
 
     // Ring follows with smooth lag
     (function animateRing() {
@@ -955,6 +1097,25 @@
     // Click burst
     document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
     document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+
+    // Hamburger menu
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      mobileNav.style.display = isOpen ? 'flex' : 'none';
+      setTimeout(() => mobileNav.classList.toggle('open', isOpen), 10);
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        setTimeout(() => { mobileNav.style.display = 'none'; }, 250);
+      });
+    });
   </script>
 
   <!-- FOOTER -->
